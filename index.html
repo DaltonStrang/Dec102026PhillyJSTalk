@@ -1,223 +1,278 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Northstar Grid | Infrastructure Monitoring & Engineering</title>
-  <style>
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #333; background: #fff; }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
-    .utility { background: #087fae; color: #fff; font-size: 13px; }
-    .utility .wrap { min-height: 40px; display: flex; justify-content: flex-end; align-items: center; gap: 25px; flex-wrap: wrap; padding: 8px 0; }
-    .main-header { border-bottom: 1px solid #ddd; background: #fff; }
-    .header-row { min-height: 112px; display: flex; justify-content: space-between; align-items: center; gap: 28px; }
-    .logo { display: block; width: 250px; height: auto; }
-    nav { display: flex; align-items: center; gap: 34px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
-    nav a { color: #444; padding: 15px 0; }
-    nav a:hover, .text-link:hover { color: #087fae; }
-    .search { width: 38px; height: 38px; background: #aaa; color: #fff; display: grid; place-items: center; font-size: 21px; }
-    .hero { min-height: 440px; color: #fff; display: flex; align-items: center; background:
-      linear-gradient(90deg, rgba(0,0,0,.68), rgba(0,0,0,.34)),
-      url("https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=2000&q=85") center 48% / cover no-repeat; }
-    .hero-copy { max-width: 620px; padding: 48px 0; }
-    h1 { font-size: 38px; line-height: 1.16; margin: 0 0 18px; letter-spacing: -.6px; }
-    h1 span { color: #e8752c; }
-    .hero p { max-width: 590px; font-size: 18px; line-height: 1.65; margin: 0 0 26px; }
-    .button { display: inline-block; padding: 14px 23px; border: 1px solid #fff; color: #fff; font-size: 14px; letter-spacing: .5px; text-transform: uppercase; margin-right: 14px; }
-    .button.primary { background: #087fae; border-color: #087fae; }
-    .section { padding: 54px 0; }
-    .intro { max-width: 830px; margin: 0 auto 36px; text-align: center; }
-    h2 { color: #173d60; font-size: 27px; line-height: 1.25; margin: 0 0 14px; font-weight: 600; }
-    .intro p { color: #666; font-size: 16px; line-height: 1.7; margin: 0; }
-    .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-    .service img { display: block; width: 100%; height: 158px; object-fit: cover; margin-bottom: 17px; }
-    h3 { color: #17446a; font-size: 19px; margin: 0 0 10px; font-weight: 600; }
-    .service p, .project-copy p { color: #666; font-size: 14px; line-height: 1.7; margin: 0 0 13px; }
-    .text-link { color: #087fae; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
-    .band { background: #f1f3f4; border-top: 1px solid #e2e5e7; border-bottom: 1px solid #e2e5e7; padding: 35px 0; }
-    .band-row { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
-    .band h2 { font-size: 23px; margin-bottom: 8px; }
-    .band p { margin: 0; color: #666; font-size: 15px; line-height: 1.5; }
-    .band .button { background: #087fae; border-color: #087fae; white-space: nowrap; margin: 0; }
-    .project-row { display: grid; grid-template-columns: 1.1fr 1fr; gap: 35px; align-items: center; }
-    .project-row img { width: 100%; height: 255px; object-fit: cover; }
-    footer { background: #263b4d; color: #dce3e8; padding: 36px 0 18px; font-size: 13px; }
-    .footer-columns { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 35px; }
-    footer h3 { color: #fff; font-size: 15px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .5px; }
-    footer p { line-height: 1.7; margin: 0 0 8px; color: #d0d8de; }
-    footer a:hover { text-decoration: underline; }
-    .copyright { border-top: 1px solid #506171; margin-top: 25px; padding-top: 15px; color: #aebbc5; font-size: 12px; }
-    @media (max-width: 760px) {
-      .utility .wrap { justify-content: center; gap: 8px 18px; }
-      .header-row { align-items: flex-start; flex-direction: column; padding: 18px 0; }
-      .logo { width: 220px; }
-      nav { gap: 15px; flex-wrap: wrap; font-size: 11px; }
-      .search { display: none; }
-      .hero { min-height: 430px; }
-      h1 { font-size: 32px; }
-      .hero p { font-size: 16px; }
-      .columns, .footer-columns { grid-template-columns: 1fr; gap: 28px; }
-      .band-row, .project-row { display: block; }
-      .band .button { margin-top: 20px; }
-      .project-row img { margin-bottom: 20px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Northstar Grid — Talk Resources</title>
+<style>
+:root {
+  --text: #202124;
+  --muted: #6b6f76;
+  --line: #e7e8ea;
+  --soft: #f7f8f9;
+  --blue: #315ee8;
+  --width: 860px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, a { font: inherit; }
+a { color: inherit; }
+.page { width: min(var(--width), calc(100% - 48px)); margin: 0 auto; }
+header { border-bottom: 1px solid var(--line); }
+.header-inner {
+  width: min(var(--width), calc(100% - 48px));
+  margin: 0 auto;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 650; letter-spacing: -.025em; }
+.brand-mark { width: 16px; height: 16px; border: 1.5px solid currentColor; transform: rotate(45deg); position: relative; }
+.brand-mark:before, .brand-mark:after { content: ""; position: absolute; background: var(--blue); }
+.brand-mark:before { width: 1.5px; height: 19px; top: -3px; left: 6px; }
+.brand-mark:after { height: 1.5px; width: 19px; left: -3px; top: 6px; }
+.header-note { font-size: 12px; color: var(--muted); }
+main { padding: 54px 0 100px; }
+h1 { font-size: 32px; line-height: 1.2; letter-spacing: -.045em; font-weight: 650; margin: 0 0 8px; }
+.lead { margin: 0; color: var(--muted); font-size: 15px; }
+.tabs {
+  display: flex;
+  gap: 26px;
+  border-bottom: 1px solid var(--line);
+  margin: 34px 0 34px;
+}
+.tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0 0 12px;
+  margin: 0 0 -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+}
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); font-weight: 600; }
+.tab:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.panel { display: none; }
+.panel.active { display: block; }
+h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.035em; font-weight: 620; margin: 0 0 18px; }
+h3 { font-size: 16px; line-height: 1.4; letter-spacing: -.02em; font-weight: 620; margin: 0 0 6px; }
+p { margin: 0 0 16px; }
+.intro { max-width: 700px; font-size: 16px; line-height: 1.7; color: #41454b; margin-bottom: 34px; }
+.content-section { padding: 24px 0; border-top: 1px solid var(--line); }
+.content-section p { max-width: 700px; color: #555a61; }
+.content-section p:last-child { margin-bottom: 0; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 0; margin: 28px 0 0; }
+.stat strong { display: block; font-size: 23px; letter-spacing: -.04em; font-weight: 620; line-height: 1.2; }
+.stat span { color: var(--muted); font-size: 12px; }
+.asset-intro { color: var(--muted); margin: -6px 0 24px; }
+.asset-list { border-top: 1px solid var(--line); }
+.asset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 68px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.asset-title { font-size: 14px; font-weight: 550; }
+.asset-detail { color: var(--muted); font-size: 12px; margin-top: 1px; }
+.asset-link { color: var(--blue); font-size: 13px; text-decoration: none; white-space: nowrap; }
+.asset-link:hover { text-decoration: underline; }
+.asset-link[aria-disabled="true"] { color: #a2a5aa; cursor: default; pointer-events: none; }
+.empty { padding: 20px 0; color: var(--muted); font-size: 13px; }
+.release-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--soft);
+  padding: 13px 15px;
+  border-radius: 6px;
+  color: #555a61;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+.release-dot { width: 7px; height: 7px; border-radius: 50%; background: #d4a62b; flex: 0 0 auto; }
+.release-button {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+  font-size: 12px;
+}
+footer { border-top: 1px solid var(--line); padding: 18px 0 28px; color: var(--muted); font-size: 12px; }
+@media (max-width: 600px) {
+  .page, .header-inner { width: calc(100% - 36px); }
+  main { padding-top: 38px; }
+  h1 { font-size: 28px; }
+  .tabs { gap: 18px; overflow-x: auto; }
+  .tab { white-space: nowrap; }
+  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
+  .asset { gap: 12px; }
+}
+</style>
 </head>
 <body>
-  <div class="utility">
-    <div class="wrap">
-      <span>☎ &nbsp; Main Office: Sacramento, CA &nbsp; (916) 555-0148</span>
-      <span>☎ &nbsp; Midwest Office: Chicago, IL &nbsp; (312) 555-0172</span>
-      <span>✉ &nbsp; info@northstargrid.com</span>
-    </div>
+<header>
+  <div class="header-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Northstar Grid</div>
+    <div class="header-note">Talk resources</div>
   </div>
+</header>
 
-  <header class="main-header">
-    <div class="wrap header-row">
-      <a href="#home" aria-label="Northstar Grid home" class="logo"><svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040.94 256.34">
-  <defs>
-    <style>
-      .cls-1 {
-        fill: #03326d;
-      }
+<main class="page">
+  <h1>Northstar Grid</h1>
+  <p class="lead">A little context, and everything you need for the exercise.</p>
 
-      .cls-2 {
-        fill: #848d95;
-      }
-    </style>
-  </defs>
-  <path class="cls-1" d="M322.4,186.05h-31.82l-17.99-30.84c-2.2-3.82-3.3-5.92-7.83-15.18l-2.57-5.06h-.73c.49,8.78.73,15.47.73,20.24v30.84h-18.48v-63.69h31.58l17.01,29.5c3.79,6.59,4.04,7.07,8.57,15.94l2.81,5.25h.73l-.24-4.96c-.49-7.16-.49-8.02-.49-14.8v-30.94h18.73v63.69Z"/>
-  <path class="cls-1" d="M401.95,124.09c7.59,2.58,12,7.07,13.59,14.23.73,2.86.98,7.07.98,15.85,0,14.42-.86,18.71-4.41,23.39-3.18,4.01-8.69,6.78-16.03,8.02-3.55.57-10.16.95-17.63.95-12.85,0-19.1-.86-24.23-3.15-6.49-2.86-9.79-6.97-11.26-13.56-.61-2.86-.86-6.11-.86-12.98,0-16.61.98-22.06,5.02-26.54,3.18-3.63,8.93-6.4,15.54-7.45,3.3-.57,10.16-.95,17.63-.95,11.51,0,16.89.57,21.67,2.2ZM365.11,136.69c-3.3,2.29-3.79,4.58-3.79,19.48,0,10.22.61,12.98,3.18,15.37,2.08,1.91,5.51,2.39,16.03,2.39s13.22-1.05,15.18-5.06c1.35-2.86,1.59-5.16,1.59-14.89,0-12.7-.37-14.42-3.3-17.09-2.08-1.91-5.26-2.39-15.05-2.39-8.57,0-11.38.48-13.83,2.2Z"/>
-  <path class="cls-1" d="M436.71,122.37h40.64c8.44,0,13.95.67,17.75,2.2,7.22,2.77,10.04,7.64,10.04,17.09,0,13.27-2.57,16.52-15.05,18.71v.48c9.67.48,14.44,4.68,14.32,12.51v12.7h-19.1v-9.93c.25-6.4-3.18-9.26-10.65-9.07h-19.1v19h-18.85v-63.69ZM475.14,154.54c8.81,0,10.77-1.91,10.77-10.41,0-7.64-1.71-9.17-10.77-9.17h-19.58v19.57h19.58Z"/>
-  <path class="cls-1" d="M561.67,186.05h-18.85v-50.99h-22.03v-12.7h64.02v12.7h-23.13v50.99Z"/>
-  <path class="cls-1" d="M672.56,186.05h-18.85v-26.07h-33.05v26.07h-18.85v-63.69h18.85v25.02h33.05v-25.02h18.85v63.69Z"/>
-  <path class="cls-1" d="M740.36,141.65c0-7.26-1.84-8.4-13.34-8.4-12.73,0-15.42,1.34-15.42,7.45,0,3.91,1.47,5.73,5.14,6.49q1.71.29,14.93.95c13.1.57,17.63,1.34,21.79,3.44,5.26,2.67,7.1,6.4,7.1,14.8s-1.47,12.51-5.39,15.37c-5.14,3.72-11.63,4.77-28.03,4.77-19.95,0-27.05-1.53-31.09-6.59-2.57-3.06-3.43-6.4-3.43-14.32h17.99v1.15c0,3.44.73,5.35,2.57,6.68,1.96,1.24,3.67,1.43,14.81,1.43,7.47,0,9.3-.29,11.38-1.53,1.71-1.05,2.57-3.05,2.57-6.4,0-2.77-.61-4.49-2.2-5.35q-1.96-1.24-16.77-2.01c-13.34-.67-17.14-1.15-21.3-2.77-6.37-2.48-8.94-7.16-8.94-16.23,0-7.64,2.08-12.32,6.61-14.9,5.26-2.86,11.87-3.82,27.05-3.82,16.65,0,23.38,1.24,27.54,5.06,3.06,2.86,4.53,6.68,4.53,12.13,0,.38,0,1.53-.12,2.58h-17.99Z"/>
-  <path class="cls-1" d="M815.63,186.05h-18.85v-50.99h-22.03v-12.7h64.02v12.7h-23.13v50.99Z"/>
-  <path class="cls-1" d="M865.93,174.5l-4.53,11.55h-19.58l25.83-63.69h28.28l26.19,63.69h-19.34l-4.65-11.55h-32.19ZM882.09,133.44l-12,30.27h24.11l-12.12-30.27Z"/>
-  <path class="cls-1" d="M937.65,122.37h40.64c8.44,0,13.95.67,17.75,2.2,7.22,2.77,10.04,7.64,10.04,17.09,0,13.27-2.57,16.52-15.05,18.71v.48c9.67.48,14.44,4.68,14.32,12.51v12.7h-19.09v-9.93c.24-6.4-3.18-9.26-10.65-9.07h-19.09v19h-18.85v-63.69ZM976.09,154.54c8.81,0,10.77-1.91,10.77-10.41,0-7.64-1.71-9.17-10.77-9.17h-19.58v19.57h19.58Z"/>
-  <path class="cls-2" d="M300.92,228.95c.09,3.03.19,6.28.19,9.75,0,7.6-1.04,10.71-4.45,13.59-3.88,3.18-9.09,4.06-23.95,4.06-9.37,0-13.25-.37-16.94-1.55-8.23-2.73-11.36-7.83-11.36-18.83,0-12.11.38-16.17,1.8-19.57,1.8-4.58,6.15-7.68,12.49-9.08,3.12-.66,7.67-.96,16.47-.96,11.26,0,14.95.44,19.21,2.36,4.45,1.99,6.25,5.68,6.53,13.07h-14.76c-.57-5.09-2.18-5.91-12.4-5.91-8.23,0-11.45.81-13.06,3.4-1.23,1.92-1.32,2.29-1.42,11.3.19,10.85.19,10.93,1.32,12.92,1.33,2.44,4.73,3.32,12.4,3.32,11.26,0,13.63-1.4,13.63-8.2,0-.15-.1-.89-.19-1.62h-13.72v-8.05h28.21Z"/>
-  <path class="cls-2" d="M323.93,206.73h31.42c6.53,0,10.79.52,13.72,1.7,5.58,2.14,7.76,5.91,7.76,13.22,0,10.26-1.99,12.77-11.64,14.47v.37c7.48.37,11.17,3.62,11.07,9.67v9.82h-14.76v-7.68c.19-4.95-2.46-7.16-8.23-7.01h-14.76v14.69h-14.58v-49.25ZM353.66,231.61c6.81,0,8.33-1.48,8.33-8.05,0-5.91-1.32-7.09-8.33-7.09h-15.14v15.13h15.14Z"/>
-  <path class="cls-2" d="M414.23,255.98h-14.58v-49.25h14.58v49.25Z"/>
-  <path class="cls-2" d="M440.04,206.73h32.09c17.04,0,24.13,5.69,24.13,19.42s-.47,18.24-2.46,21.63c-3.5,5.76-9.94,8.2-21.96,8.2h-31.8v-49.25ZM469.95,246.23c5.02,0,7.57-.81,9.28-2.88s2.18-4.8,2.18-12.4c0-7.09-.47-9.89-2.08-11.74-1.51-1.85-4.07-2.58-8.99-2.58h-15.71v29.61h15.33Z"/>
-  <polygon class="cls-1" points="93.7 112.47 0 118.43 89.31 135.41 90.02 208.44 118.39 137.16 212.09 131.21 122.78 114.23 122.07 41.19 93.7 112.47"/>
-  <g>
-    <path class="cls-1" d="M1019.76,122.04h-3.89v-1.41h9.48v1.41h-3.92v11.4h-1.67v-11.4Z"/>
-    <path class="cls-1" d="M1039,127.82c-.09-1.79-.21-3.93-.19-5.53h-.06c-.44,1.5-.97,3.1-1.61,4.87l-2.26,6.21h-1.25l-2.07-6.1c-.61-1.81-1.12-3.46-1.48-4.98h-.04c-.04,1.6-.13,3.74-.25,5.66l-.34,5.49h-1.58l.89-12.81h2.11l2.19,6.2c.53,1.58.97,2.98,1.29,4.31h.06c.32-1.29.78-2.7,1.35-4.31l2.28-6.2h2.11l.8,12.81h-1.62l-.32-5.63Z"/>
-  </g>
-  <polygon class="cls-2" points="89.31 135.41 89.32 136.39 89.32 136.39 89.31 135.41 82.47 134.11 82.47 134.11 89.31 135.41"/>
-  <path class="cls-2" d="M240.87,179.84c-95.58,53.64-185.13,73.64-201.91,44.52-10.28-17.83,9.05-50.02,47.21-85.12v-1.21s-6.73-1.28-6.73-1.28c-43.56,38.55-66.2,74.17-55.13,93.37,17.63,30.58,114.16,8.05,216.58-50.25,0,0-.01-.02-.02-.03Z"/>
-  <path class="cls-2" d="M399.86,13.65c-17.83-30.93-116.35-7.54-220.05,52.24-19.29,11.12-37.4,22.72-53.99,34.43l.03,3.45.03,3c17.93-13.2,37.99-26.33,59.62-38.8C283.62,11.41,377.09-10.27,394.28,19.55c11.73,20.35-15.12,59.44-64.56,100.19,53.23-43.3,82.42-84.8,70.14-106.09Z"/>
-</svg></a>
-      <nav aria-label="Main navigation">
-        <a href="#services">Services</a>
-        <a href="#team">Team</a>
-        <a href="#projects">Project Experience</a>
-        <a href="#about">About Us</a>
-      </nav>
-      <a class="search" href="#contact" aria-label="Search">⌕</a>
+  <nav class="tabs" role="tablist" aria-label="Resources">
+    <button class="tab" id="tab-background" role="tab" aria-selected="true" aria-controls="background">Background</button>
+    <button class="tab" id="tab-legacy" role="tab" aria-selected="false" aria-controls="legacy">Legacy assets</button>
+    <button class="tab" id="tab-updated" role="tab" aria-selected="false" aria-controls="updated">Updated assets</button>
+  </nav>
+
+  <section class="panel active" id="background" role="tabpanel" aria-labelledby="tab-background">
+    <h2>About the company</h2>
+    <p class="intro">Northstar Grid is an American energy infrastructure technology company founded in Columbus, Ohio, in 2016. It helps commercial property groups, industrial operators, hospitals, universities, and utility providers monitor and manage the systems their facilities depend on. Its work combines industrial monitoring hardware, a centralized software platform, and hands-on technical services.</p>
+
+    <div class="content-section">
+      <h3>How it started</h3>
+      <p>The company was founded by two electrical engineers and a former facilities director. They had each seen the same issue from a different angle: buildings and industrial facilities were collecting huge amounts of energy and equipment data, but the people responsible for keeping those places running had no practical way to use it.</p>
+      <p>They started Northstar to make that information useful. The first product was a small monitoring device paired with a basic web dashboard. Early customers were regional manufacturers and commercial property operators. The product wasn't built around a big promise; it brought fragmented infrastructure information into one place, and it worked reliably.</p>
     </div>
-  </header>
 
-  <main id="home">
-    <section class="hero">
-      <div class="wrap">
-        <div class="hero-copy">
-          <h1>Engineering Insight.<br><span>Infrastructure Confidence.</span></h1>
-          <p>Northstar Grid provides monitoring, engineering and technical services for the infrastructure systems communities and businesses depend on every day.</p>
-          <a class="button" href="#about">About Us</a>
-          <a class="button primary" href="#projects">Our Projects</a>
-        </div>
+    <div class="content-section">
+      <h3>What it became</h3>
+      <p>Customer relationships led the company's growth. Northstar expanded its hardware, added remote monitoring and reporting, and gradually developed its dashboard into a broader infrastructure management platform. Larger university and hospital networks followed, along with national facilities management partners.</p>
+      <p>Ten years later, Northstar is an established business with a proven product, long-standing enterprise customers, and a team with deep practical experience. It doesn't generate electricity; it helps people understand and improve the systems that deliver and consume it.</p>
+      <div class="stats">
+        <div class="stat"><strong>$38M</strong><span>Annual revenue</span></div>
+        <div class="stat"><strong>140</strong><span>Employees</span></div>
+        <div class="stat"><strong>620+</strong><span>Installations</span></div>
+        <div class="stat"><strong>94%</strong><span>Customer retention</span></div>
       </div>
-    </section>
-
-    <section class="section" id="services">
-      <div class="wrap">
-        <div class="intro">
-          <h2>Practical Experience. Proven Solutions.</h2>
-          <p>Our team combines decades of field experience with dependable monitoring technology to help clients better understand the condition and performance of their critical infrastructure.</p>
-        </div>
-        <div class="columns">
-          <article class="service">
-            <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=750&q=80" alt="Industrial electrical equipment">
-            <h3>Infrastructure Monitoring</h3>
-            <p>Reliable monitoring systems designed to provide useful information about the condition and operation of critical assets.</p>
-            <a class="text-link" href="#contact">Learn More ›</a>
-          </article>
-          <article class="service">
-            <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=750&q=80" alt="Engineer working with industrial equipment">
-            <h3>Engineering Services</h3>
-            <p>Experienced engineering support for system design, installation, commissioning, troubleshooting and ongoing operations.</p>
-            <a class="text-link" href="#contact">Learn More ›</a>
-          </article>
-          <article class="service">
-            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=750&q=80" alt="Technical engineer at work">
-            <h3>Technical Support</h3>
-            <p>Responsive technical assistance from people who understand the equipment, the environment and the demands of the field.</p>
-            <a class="text-link" href="#contact">Learn More ›</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="team">
-      <div class="wrap band-row">
-        <div>
-          <h2>Experience You Can Depend On</h2>
-          <p>From initial planning through installation and long-term operation, our people stay involved.</p>
-        </div>
-        <a href="#about" class="button">Meet Our Team</a>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="wrap project-row">
-        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=85" alt="Electrical power infrastructure">
-        <div class="project-copy">
-          <h2>Project Experience</h2>
-          <p>Northstar Grid has supported infrastructure owners, operators and engineering partners across a range of demanding environments. Our work is built on practical knowledge, careful planning and a commitment to getting the job done right.</p>
-          <p>Explore examples of our work in utility, industrial and municipal applications.</p>
-          <a class="text-link" href="#contact">View Project Experience ›</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="about">
-      <div class="wrap band-row">
-        <div>
-          <h2>Have a Project We Can Help With?</h2>
-          <p>Contact our team to discuss your infrastructure monitoring or engineering requirements.</p>
-        </div>
-        <a href="#contact" class="button">Contact Northstar</a>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contact">
-    <div class="wrap">
-      <div class="footer-columns">
-        <div>
-          <h3>Northstar Grid</h3>
-          <p>Infrastructure Monitoring &amp; Engineering Services</p>
-          <p>Practical knowledge. Dependable solutions.</p>
-        </div>
-        <div>
-          <h3>Contact Information</h3>
-          <p>Main Office: Sacramento, CA</p>
-          <p>Phone: (916) 555-0148</p>
-          <p>Email: info@northstargrid.com</p>
-        </div>
-        <div>
-          <h3>Quick Links</h3>
-          <p><a href="#services">Services</a></p>
-          <p><a href="#projects">Project Experience</a></p>
-          <p><a href="#about">About Us</a></p>
-        </div>
-      </div>
-      <div class="copyright">© 2016 Northstar Grid, Inc. All Rights Reserved. &nbsp; | &nbsp; Privacy Policy</div>
     </div>
-  </footer>
+
+    <div class="content-section">
+      <h3>Where things stand</h3>
+      <p>The company has grown faster than its identity. Years of new features, acquisitions, and customer requests have made the product more capable, but also more fragmented. The website has accumulated content, sales materials have drifted apart, and parts of the software feel as though they belong to different products.</p>
+      <p>At the same time, younger competitors have entered the market with polished interfaces and confident marketing. Northstar still has the experience and technical depth to compete, but it is increasingly difficult for prospects to see that at first glance. Its customers trust the company; new prospects don't always get excited by it.</p>
+    </div>
+
+    <div class="content-section">
+      <h3>What matters to them</h3>
+      <p>Northstar's founders built the company around practical engineering, dependable technology, and making complicated systems easier to understand. The company values useful answers over hype, long-term relationships over quick wins, and technology that works in the real world.</p>
+      <p>They don't want to become another trendy software startup. They want the company to look and feel like what it has become: an experienced infrastructure intelligence provider with the ambition and capability to remain relevant for decades.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="legacy" role="tabpanel" aria-labelledby="tab-legacy">
+    <h2>Original brand materials</h2>
+    <p class="asset-intro">The identity and collateral Northstar has used up to this point.</p>
+    <div class="asset-list" id="legacy-list"></div>
+  </section>
+
+  <section class="panel" id="updated" role="tabpanel" aria-labelledby="tab-updated">
+    <h2>Updated brand materials</h2>
+    <p class="asset-intro">The new identity and supporting resources will be published here after the talk.</p>
+    <div class="release-note" id="release-note">
+      <span class="release-dot"></span>
+      <span id="release-copy">These files are not available yet.</span>
+      <button class="release-button" id="release-toggle" type="button">Preview release</button>
+    </div>
+    <div class="asset-list" id="updated-list" hidden></div>
+  </section>
+</main>
+
+<footer>
+  <div class="page">Northstar Grid · Fictional company created for the talk and workshop.</div>
+</footer>
+
+<script>
+/*
+  Add real files by setting each item's file to its relative path.
+  Example: file: "assets/legacy/northstar-logo.svg"
+*/
+const assetData = {
+  legacy: [
+    { title: "Logo", detail: "Original logo and wordmark", type: "SVG, PNG", file: "" },
+    { title: "Website", detail: "Legacy website design and page captures", type: "HTML, PDF", file: "" },
+    { title: "Company brochure", detail: "Original company overview", type: "PDF", file: "" },
+    { title: "Sales presentation", detail: "Legacy presentation materials", type: "PPTX, PDF", file: "" },
+    { title: "Product interface", detail: "Original monitoring dashboard", type: "PNG, PDF", file: "" }
+  ],
+  updated: [
+    { title: "Logo", detail: "Updated logo and wordmark", type: "SVG, PNG", file: "" },
+    { title: "Brand guidelines", detail: "Identity, typography, color, and usage", type: "PDF", file: "" },
+    { title: "Website", detail: "Updated website design", type: "HTML, PDF", file: "" },
+    { title: "Product interface", detail: "Updated platform experience", type: "PNG, PDF", file: "" },
+    { title: "Applications", detail: "Selected brand applications and templates", type: "PDF, ZIP", file: "" }
+  ]
+};
+
+function renderAssets(key) {
+  const host = document.getElementById(key + "-list");
+  host.replaceChildren();
+  assetData[key].forEach(item => {
+    const row = document.createElement("div");
+    row.className = "asset";
+    const info = document.createElement("div");
+    const title = document.createElement("div");
+    title.className = "asset-title";
+    title.textContent = item.title;
+    const detail = document.createElement("div");
+    detail.className = "asset-detail";
+    detail.textContent = item.detail;
+    info.append(title, detail);
+    const link = document.createElement("a");
+    link.className = "asset-link";
+    if (item.file) {
+      link.href = item.file;
+      link.download = "";
+      link.textContent = "Download ↓";
+    } else {
+      link.href = "#";
+      link.setAttribute("aria-disabled", "true");
+      link.textContent = "Coming soon";
+    }
+    row.append(info, link);
+    host.append(row);
+  });
+}
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(button => {
+      button.setAttribute("aria-selected", String(button === tab));
+    });
+    document.querySelectorAll(".panel").forEach(panel => {
+      panel.classList.toggle("active", panel.id === tab.getAttribute("aria-controls"));
+    });
+  });
+});
+let preview = false;
+document.getElementById("release-toggle").addEventListener("click", () => {
+  preview = !preview;
+  document.getElementById("updated-list").hidden = !preview;
+  document.getElementById("release-copy").textContent = preview
+    ? "Preview mode — updated files are shown below."
+    : "These files are not available yet.";
+  document.getElementById("release-toggle").textContent = preview ? "Hide preview" : "Preview release";
+});
+renderAssets("legacy");
+renderAssets("updated");
+</script>
 </body>
 </html>
