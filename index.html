@@ -3,276 +3,455 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
 <title>Northstar Grid — Talk Resources</title>
 <style>
-:root {
-  --text: #202124;
-  --muted: #6b6f76;
-  --line: #e7e8ea;
-  --soft: #f7f8f9;
-  --blue: #315ee8;
-  --width: 860px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: #fff;
-  color: var(--text);
-  font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-button, a { font: inherit; }
-a { color: inherit; }
-.page { width: min(var(--width), calc(100% - 48px)); margin: 0 auto; }
-header { border-bottom: 1px solid var(--line); }
-.header-inner {
-  width: min(var(--width), calc(100% - 48px));
-  margin: 0 auto;
-  height: 58px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.brand { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 650; letter-spacing: -.025em; }
-.brand-mark { width: 16px; height: 16px; border: 1.5px solid currentColor; transform: rotate(45deg); position: relative; }
-.brand-mark:before, .brand-mark:after { content: ""; position: absolute; background: var(--blue); }
-.brand-mark:before { width: 1.5px; height: 19px; top: -3px; left: 6px; }
-.brand-mark:after { height: 1.5px; width: 19px; left: -3px; top: 6px; }
-.header-note { font-size: 12px; color: var(--muted); }
-main { padding: 54px 0 100px; }
-h1 { font-size: 32px; line-height: 1.2; letter-spacing: -.045em; font-weight: 650; margin: 0 0 8px; }
-.lead { margin: 0; color: var(--muted); font-size: 15px; }
-.tabs {
-  display: flex;
-  gap: 26px;
-  border-bottom: 1px solid var(--line);
-  margin: 34px 0 34px;
-}
-.tab {
-  appearance: none;
-  border: 0;
-  background: none;
-  padding: 0 0 12px;
-  margin: 0 0 -1px;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 14px;
-}
-.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); font-weight: 600; }
-.tab:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-.panel { display: none; }
-.panel.active { display: block; }
-h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.035em; font-weight: 620; margin: 0 0 18px; }
-h3 { font-size: 16px; line-height: 1.4; letter-spacing: -.02em; font-weight: 620; margin: 0 0 6px; }
-p { margin: 0 0 16px; }
-.intro { max-width: 700px; font-size: 16px; line-height: 1.7; color: #41454b; margin-bottom: 34px; }
-.content-section { padding: 24px 0; border-top: 1px solid var(--line); }
-.content-section p { max-width: 700px; color: #555a61; }
-.content-section p:last-child { margin-bottom: 0; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 0; margin: 28px 0 0; }
-.stat strong { display: block; font-size: 23px; letter-spacing: -.04em; font-weight: 620; line-height: 1.2; }
-.stat span { color: var(--muted); font-size: 12px; }
-.asset-intro { color: var(--muted); margin: -6px 0 24px; }
-.asset-list { border-top: 1px solid var(--line); }
-.asset {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 68px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-.asset-title { font-size: 14px; font-weight: 550; }
-.asset-detail { color: var(--muted); font-size: 12px; margin-top: 1px; }
-.asset-link { color: var(--blue); font-size: 13px; text-decoration: none; white-space: nowrap; }
-.asset-link:hover { text-decoration: underline; }
-.asset-link[aria-disabled="true"] { color: #a2a5aa; cursor: default; pointer-events: none; }
-.empty { padding: 20px 0; color: var(--muted); font-size: 13px; }
-.release-note {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--soft);
-  padding: 13px 15px;
-  border-radius: 6px;
-  color: #555a61;
-  font-size: 13px;
-  margin-bottom: 22px;
-}
-.release-dot { width: 7px; height: 7px; border-radius: 50%; background: #d4a62b; flex: 0 0 auto; }
-.release-button {
-  margin-left: auto;
-  border: 0;
-  background: none;
-  color: var(--blue);
-  cursor: pointer;
-  padding: 0;
-  white-space: nowrap;
-  font-size: 12px;
-}
-footer { border-top: 1px solid var(--line); padding: 18px 0 28px; color: var(--muted); font-size: 12px; }
-@media (max-width: 600px) {
-  .page, .header-inner { width: calc(100% - 36px); }
-  main { padding-top: 38px; }
-  h1 { font-size: 28px; }
-  .tabs { gap: 18px; overflow-x: auto; }
-  .tab { white-space: nowrap; }
-  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
-  .asset { gap: 12px; }
-}
+:root{--ink:#202124;--muted:#686d75;--line:#e7e8eb;--soft:#f7f8fa;--blue:#315ee8;--max:820px}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(var(--max),calc(100% - 48px));margin:58px auto 100px}
+h1{font-size:30px;line-height:1.2;letter-spacing:-.045em;margin:0 0 7px;font-weight:650}
+.lead{color:var(--muted);margin:0}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin:32px 0 34px}
+.tab{border:0;border-bottom:2px solid transparent;background:none;padding:0 0 12px;margin-bottom:-1px;color:var(--muted);font-size:14px;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink);font-weight:600}
+.panel{display:none}.panel.active{display:block}
+h2{font-size:21px;letter-spacing:-.03em;line-height:1.35;margin:0 0 18px;font-weight:620}
+h3{font-size:15px;letter-spacing:-.015em;margin:0 0 8px;font-weight:620}
+p{margin:0 0 14px}
+.intro{font-size:16px;line-height:1.72;color:#41464d;max-width:720px;margin-bottom:30px}
+.copy-section{padding:22px 0;border-top:1px solid var(--line)}
+.copy-section p{max-width:720px;color:#555b63}
+.copy-section p:last-child{margin-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:20px 0;border-block:1px solid var(--line);margin:26px 0 0}
+.stat strong{display:block;font-size:22px;letter-spacing:-.04em;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+.asset-group{margin:0 0 36px}
+.group-heading{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin-bottom:10px}
+.group-heading h3{margin:0}
+.group-note{font-size:12px;color:var(--muted)}
+.asset-list{border-top:1px solid var(--line)}
+.asset{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+.asset-name{font-size:14px;font-weight:550}
+.asset-meta{font-size:12px;color:var(--muted);margin-top:1px}
+.download{font-size:13px;color:var(--blue);text-decoration:none;white-space:nowrap}
+.download:hover{text-decoration:underline}
+.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.asset-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+.asset-card{min-width:0}
+.preview-open{display:block;text-decoration:none}
+.preview-image{cursor:zoom-in;transition:background .15s ease}
+.preview-open:hover .preview-image{background:#f0f1f3}
+.preview-image.dark{background:#24272c}
+.preview-open:hover .preview-image.dark{background:#30343a}
+.preview-image img.icon-preview{max-width:42%;max-height:72%}
+.preview-caption{align-items:flex-start}
+.preview-caption>div{min-width:0}
+.asset-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.preview{min-width:0}
+.preview-image{height:220px;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px}
+.preview-image img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.preview-image.dark{background:#24272c}
+.preview-image.tall{height:300px}
+.preview-caption{padding-top:9px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.preview-caption strong{font-size:13px;font-weight:550}
+.preview-caption a{font-size:12px;color:var(--blue);text-decoration:none;white-space:nowrap}
+.preview-caption a:hover{text-decoration:underline}
+.release{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:5px;padding:12px 14px;color:#555b63;font-size:13px;margin-bottom:22px}
+.dot{width:7px;height:7px;border-radius:50%;background:#d5a72f;flex:none}
+.release button{margin-left:auto;border:0;background:none;color:var(--blue);font-size:12px;cursor:pointer;white-space:nowrap}
+.empty{color:var(--muted);font-size:13px;padding:15px 0}
+[hidden]{display:none!important}
+
+.asset-filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:14px 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.asset-filters label{display:grid;gap:5px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.02em}
+.asset-filters select{min-width:150px;border:1px solid #dfe1e5;border-radius:4px;background:#fff;color:var(--ink);font:13px inherit;padding:9px 30px 9px 10px}
+.asset-filters button{border:0;background:none;color:var(--blue);font:13px inherit;padding:9px 2px;cursor:pointer}
+.filter-count{font-size:12px;color:var(--muted);margin:10px 0 22px}
+.asset-card[hidden],.preview[hidden]{display:none!important}
+.site-visit{display:block;width:100%;border:0;padding:0;background:none;text-align:left;cursor:pointer}
+.site-thumb{height:220px;overflow:hidden;border:1px solid var(--line);background:#f3f5f6}
+.browser-bar{height:25px;background:#e7e9eb;display:flex;align-items:center;gap:5px;padding:0 9px;color:#7a8087;font-size:9px}
+.browser-bar i{width:6px;height:6px;border-radius:50%;background:#b3b7bc}
+.browser-bar span{margin-left:8px}
+.site-thumb-content{height:195px;padding:28px 22px;color:white;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18)),url("https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=900&q=70") center/cover}
+.site-thumb-content strong{display:block;font-size:17px;line-height:1.2;margin-bottom:10px}
+.site-thumb-content span{display:block;font-size:10px;max-width:230px;line-height:1.5}
+.site-thumb-content em{display:inline-block;margin-top:14px;font-style:normal;font-size:10px;color:#fff;border:1px solid #fff;padding:5px 8px}
+.visit-link{border:0;background:none;color:var(--blue);font:12px inherit;white-space:nowrap;cursor:pointer;padding:0}
+.site-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(16,20,26,.72);padding:3vh 3vw}
+.site-modal.open{display:flex;align-items:center;justify-content:center}
+.site-modal-panel{width:min(1440px,100%);height:94vh;background:#fff;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 80px rgba(0,0,0,.3)}
+.site-modal-toolbar{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line)}
+.site-modal-toolbar strong{font-size:13px}.site-modal-toolbar span{font-size:12px;color:var(--muted);margin-left:10px}
+.site-modal-toolbar button{border:0;background:none;color:var(--ink);font:13px inherit;cursor:pointer}
+.site-modal iframe{width:100%;height:100%;border:0;background:#fff}
+@media(max-width:600px){.site-modal{padding:0}.site-modal-panel{height:100vh;border-radius:0}.site-modal-toolbar span{display:none}.asset-filters{align-items:stretch}.asset-filters label{flex:1}.asset-filters select{min-width:0;width:100%}}
+@media(max-width:600px){main{width:calc(100% - 36px);margin-top:36px}.tabs{gap:18px;overflow-x:auto}.tab{white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr);row-gap:18px}.preview-grid{grid-template-columns:1fr}.preview-image{height:210px}.preview-image.tall{height:260px}.asset{gap:12px}}
+
+.entry{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.entry .preview-image{height:260px}
+.entry-controls{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.field{display:grid;gap:5px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.02em}
+.field select{width:100%;border:1px solid #dfe1e5;border-radius:4px;background:#fff;color:var(--ink);font:13px inherit;padding:9px 30px 9px 10px}
+.download-btn{display:block;text-align:center;border:1px solid var(--blue);border-radius:4px;color:var(--blue);text-decoration:none;font-size:13px;font-weight:550;padding:10px 12px}
+.download-btn:hover{background:var(--blue);color:#fff}
+.entry-file{margin:0;font-size:12px;color:var(--muted)}
+.entry-note{margin:0;font-size:12px;color:#8a6d1d;min-height:1.6em}
+@media(max-width:600px){.entry{grid-template-columns:1fr;gap:16px}.entry .preview-image{height:210px}}
+
+#background{--tint:#eef2fd}
+#background h2.story-title{font-size:34px;line-height:1.2;letter-spacing:-.04em;font-weight:650;max-width:700px;margin:0 0 18px}
+#background .intro{margin-bottom:26px}
+#background .chapter{margin-top:64px}
+#background h3{font-size:24px;line-height:1.3;letter-spacing:-.03em;font-weight:650;margin:0 0 10px}
+#background h4{font-size:16px;line-height:1.4;letter-spacing:-.01em;font-weight:620;margin:0 0 4px}
+#background .lead2{font-size:16px;line-height:1.7;color:#41464d;max-width:700px;margin:0 0 26px}
+#background .sub{font-size:13px;color:var(--muted)}
+#background p{color:#555b63}
+.founders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.founders img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:8px;background:var(--soft);margin-bottom:14px}
+.founders .sub{margin-bottom:8px}.founders p{font-size:14px;margin:0}
+.credit{font-size:12px;color:var(--muted);margin:10px 0 0}
+.callout{background:var(--soft);border-radius:8px;padding:22px 24px;margin-top:28px}
+.callout p{margin:0 0 10px;max-width:700px;font-size:15px}.callout p:last-child{margin:0}.callout strong{color:var(--ink);font-weight:620}
+.toggles{border-top:1px solid var(--line)}
+.toggles details{border-bottom:1px solid var(--line)}
+.toggles summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-size:16px;font-weight:620;letter-spacing:-.01em;position:relative}
+.toggles summary::-webkit-details-marker{display:none}
+.toggles summary:after{content:"+";position:absolute;right:4px;top:13px;font-size:20px;font-weight:400;color:var(--muted)}
+.toggles details[open] summary:after{content:"–"}
+.toggles details p{margin:0 0 18px;max-width:660px;font-size:15px}
+.timeline{border-left:1px solid var(--line);margin-left:5px}
+.step{display:grid;grid-template-columns:64px 1fr;gap:6px;padding:0 0 26px 24px;position:relative}
+.step:before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.when{font-size:15px;font-weight:620;color:var(--blue)}
+.step p{margin:0;font-size:14px;max-width:600px}
+.plain-quote{font-size:20px;line-height:1.55;letter-spacing:-.02em;font-weight:560;color:var(--ink)!important;max-width:660px;margin:10px 0 0}
+.eras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.era{position:relative;padding-top:22px;border-top:1px solid var(--line)}
+.era:before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.era .sub{margin-bottom:8px}.era p{font-size:14px;margin:0}
+.tensions{display:grid;gap:10px;margin-bottom:28px}
+.tensions div{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tensions span{background:var(--tint);color:var(--blue);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600}
+.tensions i{font-style:normal;font-size:13px;color:var(--muted)}
+.quote{margin:0;border-left:3px solid var(--blue);padding:4px 0 4px 24px}
+.quote blockquote{margin:0 0 18px;font-size:22px;line-height:1.5;letter-spacing:-.02em;font-weight:560;max-width:660px}
+.quote figcaption{display:flex;align-items:center;gap:12px;font-size:14px}
+.quote figcaption img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%}
+.quote figcaption strong{display:block;font-weight:620}.quote figcaption span{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cards div{border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.cards p{margin:0;font-size:14px}
+.thesis{font-size:30px;line-height:1.3;letter-spacing:-.035em;font-weight:650;color:var(--ink)!important;max-width:640px;margin:0 0 16px}
+.layers{border-top:1px solid var(--line);margin-top:8px}
+.layers>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.layers .sub{grid-row:span 2;padding-top:2px}
+.layers strong{font-size:16px;font-weight:620;letter-spacing:-.01em}
+.layers p{margin:0;font-size:14px}
+@media(max-width:700px){#background h2.story-title{font-size:26px}#background .chapter{margin-top:48px}.founders,.eras,.cards{grid-template-columns:1fr}.founders img{aspect-ratio:1/1}.step{grid-template-columns:1fr}.layers>div{grid-template-columns:1fr}.layers .sub{grid-row:auto}.thesis{font-size:24px}.quote blockquote{font-size:19px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="header-inner">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Northstar Grid</div>
-    <div class="header-note">Talk resources</div>
-  </div>
-</header>
-
-<main class="page">
+<main>
   <h1>Northstar Grid</h1>
-  <p class="lead">A little context, and everything you need for the exercise.</p>
+  <p class="lead">Company background and brand resources for the talk.</p>
 
-  <nav class="tabs" role="tablist" aria-label="Resources">
+  <nav class="tabs" role="tablist" aria-label="Northstar Grid resources">
     <button class="tab" id="tab-background" role="tab" aria-selected="true" aria-controls="background">Background</button>
     <button class="tab" id="tab-legacy" role="tab" aria-selected="false" aria-controls="legacy">Legacy assets</button>
     <button class="tab" id="tab-updated" role="tab" aria-selected="false" aria-controls="updated">Updated assets</button>
   </nav>
 
   <section class="panel active" id="background" role="tabpanel" aria-labelledby="tab-background">
-    <h2>About the company</h2>
-    <p class="intro">Northstar Grid is an American energy infrastructure technology company founded in Columbus, Ohio, in 2016. It helps commercial property groups, industrial operators, hospitals, universities, and utility providers monitor and manage the systems their facilities depend on. Its work combines industrial monitoring hardware, a centralized software platform, and hands-on technical services.</p>
-
-    <div class="content-section">
-      <h3>How it started</h3>
-      <p>The company was founded by two electrical engineers and a former facilities director. They had each seen the same issue from a different angle: buildings and industrial facilities were collecting huge amounts of energy and equipment data, but the people responsible for keeping those places running had no practical way to use it.</p>
-      <p>They started Northstar to make that information useful. The first product was a small monitoring device paired with a basic web dashboard. Early customers were regional manufacturers and commercial property operators. The product wasn't built around a big promise; it brought fragmented infrastructure information into one place, and it worked reliably.</p>
+    <h2 class="story-title">Three people who were tired of watching smart technology make hard jobs harder.</h2>
+    <p class="intro">Northstar Grid started in Columbus, Ohio, in 2016. It helps hospitals, universities, manufacturers, and property groups understand their technical infrastructure, through monitoring hardware, a software platform, and engineers who stay involved.</p>
+    <div class="stats">
+      <div class="stat"><strong>$38M</strong><span>Annual revenue</span></div>
+      <div class="stat"><strong>140</strong><span>Employees</span></div>
+      <div class="stat"><strong>620+</strong><span>Installations</span></div>
+      <div class="stat"><strong>94%</strong><span>Customer retention</span></div>
     </div>
 
-    <div class="content-section">
-      <h3>What it became</h3>
-      <p>Customer relationships led the company's growth. Northstar expanded its hardware, added remote monitoring and reporting, and gradually developed its dashboard into a broader infrastructure management platform. Larger university and hospital networks followed, along with national facilities management partners.</p>
-      <p>Ten years later, Northstar is an established business with a proven product, long-standing enterprise customers, and a team with deep practical experience. It doesn't generate electricity; it helps people understand and improve the systems that deliver and consume it.</p>
-      <div class="stats">
-        <div class="stat"><strong>$38M</strong><span>Annual revenue</span></div>
-        <div class="stat"><strong>140</strong><span>Employees</span></div>
-        <div class="stat"><strong>620+</strong><span>Installations</span></div>
-        <div class="stat"><strong>94%</strong><span>Customer retention</span></div>
+    <div class="chapter">
+      <h3>The founders</h3>
+      <p class="lead2">They have rich working experience and started this company with shared frustrations and ambitions.</p>
+      <div class="founders">
+        <article><img src="https://images.unsplash.com/photo-1580411415491-a672219c801b?w=640&h=800&fit=crop&crop=faces&auto=format&q=75" alt="Portrait of Martin Keller"><h4>Martin Keller</h4><div class="sub">CEO</div><p>22 years from field engineer to running regional engineering teams. He knows why simple problems get expensive, and explains the company through customer stories, not product features.</p></article>
+        <article><img src="https://images.unsplash.com/photo-1629540266304-fff9c67b7660?w=640&h=800&fit=crop&crop=faces&auto=format&q=75" alt="Portrait of Elaine Porter"><h4>Elaine Porter</h4><div class="sub">CTO</div><p>18 years building industrial control and monitoring software that was impressive and miserable to operate. She asks of every feature request: does this solve an actual problem?</p></article>
+        <article><img src="https://images.unsplash.com/photo-1738566061874-2160e9f4a064?w=640&h=800&fit=crop&crop=faces&auto=format&q=75" alt="Portrait of David Chen"><h4>David Forrester</h4><div class="sub">COO</div><p>20 years managing facilities for commercial property groups. He was the customer, and the type to join implementation reviews and support escalations.</p></article>
+      </div>
+      <div class="callout">
+        <p><strong>Each brought a different part to the table. Together, they understood there was a gap in clarity.</strong></p>
+        <p>The industry kept installing more sophisticated infrastructure while the people managing it worked from fragmented systems. The industry didn't lack tech it lacked deep understanding and strategic expertise.</p>
       </div>
     </div>
 
-    <div class="content-section">
-      <h3>Where things stand</h3>
-      <p>The company has grown faster than its identity. Years of new features, acquisitions, and customer requests have made the product more capable, but also more fragmented. The website has accumulated content, sales materials have drifted apart, and parts of the software feel as though they belong to different products.</p>
-      <p>At the same time, younger competitors have entered the market with polished interfaces and confident marketing. Northstar still has the experience and technical depth to compete, but it is increasingly difficult for prospects to see that at first glance. Its customers trust the company; new prospects don't always get excited by it.</p>
+    <div class="chapter">
+      <h3>Their vision</h3>
+      <p class="lead2">Expertise formed over decades of watching things go wrong.</p>
+      <div class="toggles">
+        <details open><summary>Technology should make people better at their jobs.</summary><p>Martin had watched engineers spend hours working around systems meant to help them. Elaine had built software that needed extensive training before anyone could use it. David had watched facilities teams depend on outside specialists just to understand their own buildings.</p></details>
+        <details><summary>Every facility is different.</summary><p>A hospital, a university, a plant, and an office building may share electrical infrastructure but not operational needs. The technology can be consistent. How customers use it should adapt.</p></details>
+        <details><summary>The people closest to the problem should have a voice.</summary><p>David had spent years watching consultants and executives make decisions for the people who actually maintained the facilities. Northstar would listen to operators, engineers, and technicians.</p></details>
+        <details><summary>Reliability is a relationship.</summary><p>A product can pass every requirement and still be a terrible partner. When something goes wrong, Northstar’s job isn’t done at “here’s the problem.” It’s helping the customer understand what happened and what's next.</p></details>
+      </div>
     </div>
 
-    <div class="content-section">
-      <h3>What matters to them</h3>
-      <p>Northstar's founders built the company around practical engineering, dependable technology, and making complicated systems easier to understand. The company values useful answers over hype, long-term relationships over quick wins, and technology that works in the real world.</p>
-      <p>They don't want to become another trendy software startup. They want the company to look and feel like what it has become: an experienced infrastructure intelligence provider with the ambition and capability to remain relevant for decades.</p>
+    <div class="chapter">
+      <h3>Early wins</h3>
+      <p class="lead2">The first customers came from relationships the founders already had. Every win followed the same pattern: start with what the customer already has.</p>
+      <div class="timeline">
+        <div class="step"><div class="when">2017</div><div><h4>Franklin Medical Group</h4><p>A healthcare network with different monitoring gear, contractors, and reports in every building. Northstar didn’t rip anything out. It connected what existed, filled the gaps, and built one shared view. A three-building pilot grew to the whole network.</p></div></div>
+        <div class="step"><div class="when">2018</div><div><h4>Midwestern Industrial Partners</h4><p>They asked for monitoring to fix unexpected downtime. Northstar found the real problem also needed better equipment categorization and escalation procedures, and widened the scope. The customer comes for a product; Northstar helps them understand the problem.</p></div></div>
+        <div class="step"><div class="when">2019</div><div><h4>Hawthorne University</h4><p>Dozens of buildings of different ages and systems. Northstar won by building around the university’s operations. It took longer than planned and became one of its most valuable references.</p></div></div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <h3>Ten years of growing up</h3>
+      <p class="lead2">The company changed a lot - Some good, some bad</p>
+      <div class="eras">
+        <div class="era"><h4>The relationship business</h4><div class="sub">2016 to 2019</div><p>Everyone understood the customer. Engineers talked to customers, founders sat in implementations, and what was promised was what got delivered.</p></div>
+        <div class="era"><h4>The growth business</h4><div class="sub">2020 to 2022</div><p>Standard products, formal sales, a real product org. Necessary, but flexibility started to look like an operational problem, and standardizing delivery blurred into standardizing customers.</p></div>
+        <div class="era"><h4>The perception problem</h4><div class="sub">2023 to 2026</div><p>Slicker competitors arrived. Northstar tightened roadmaps and packaging. Employees heard “we’re rejecting flexibility,” and customers started asking if that was true.</p></div>
+      </div>
+      <div class="callout">
+        <p><strong>What never changed</strong></p>
+        <p>Northstar is still about relationships and expertise. The question is scale.</p>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <h3>The dilemma of scale</h3>
+      <p class="lead2">A 15-person company can run on instinct. A 140-person company needs clear vision and systems</p>
+      <div class="tensions">
+        <div><span>Flexibility</span><i>versus</i><span>Repeatability</span></div>
+        <div><span>Expertise</span><i>versus</i><span>Accessibility</span></div>
+        <div><span>Relationships</span><i>versus</i><span>Scale</span></div>
+      </div>
+      <figure class="quote">
+        <blockquote>I don’t want to go back to being a 15-person company. That would be ridiculous. I want us to be able to do for 600 customers what we used to do for 20.</blockquote>
+        <figcaption><img src="https://images.unsplash.com/photo-1580411415491-a672219c801b?w=640&h=800&fit=crop&crop=faces&auto=format&q=75" alt="Portrait of Martin Keller"><div><strong>Martin Keller</strong><span>CEO and co-founder, illustrative interview excerpt</span></div></figcaption>
+      </figure>
+    </div>
+
+    <div class="chapter">
+      <h3>Why the brand drifted</h3>
+      <p class="lead2">No one on the team really had a brand background and so opportunities to scale their core competency was missed</p>
+      <div class="cards">
+        <div><h4>The logo became the brand</h4><p>Brand was a logo and a vibe instead of a shared mission/vision.</p></div>
+        <div><h4>Every department told its own story</h4><p>Reliability, energy intelligence, monitoring, support, performance. Like a sick game of brand telephone.</p></div>
+        <div><h4>Agencies got briefs, not beliefs</h4><p>They rarely met the founders, so they described Northstar like its industry.</p></div>
+        <div><h4>The guidelines stopped growing</h4><p>Gradients, stock photos, and diagrams crept in without a direction.</p></div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <h3>Plainly stating the brand values</h3>
+      <p class="lead2">A flexible product, deep integrations, high-touch implementation, long relationships.</p>
+      <p class="thesis">Infrastructure should give people more control over their operations, not less.</p>
+      <p class="lead2">Northstar wants customers to be more capable, not more dependent on Northstar. It has never been against simplicity, only simplicity that costs the customer their autonomy.</p>
+      <div class="layers">
+        <div><div class="sub">What it does</div><strong>Infrastructure intelligence</strong><p>Monitoring, managing, and optimizing complex physical infrastructure.</p></div>
+        <div><div class="sub">What it believes</div><strong>Better infrastructure should make people more capable</strong><p>Technology should expand what customers can understand, manage, and accomplish.</p></div>
+        <div><div class="sub">How it behaves</div><strong>Bring the expertise. Leave room for the customer.</strong><p>Listen, adapt, integrate, support, and build around the realities of each operation.</p></div>
+      </div>
     </div>
   </section>
 
   <section class="panel" id="legacy" role="tabpanel" aria-labelledby="tab-legacy">
-    <h2>Original brand materials</h2>
-    <p class="asset-intro">The identity and collateral Northstar has used up to this point.</p>
-    <div class="asset-list" id="legacy-list"></div>
+    <h2>Original brand assets</h2>
+    <p class="intro">Browse the original identity files and examples of the brand in use.</p>
+
+    <div class="asset-group">
+      <div class="group-heading"><h3>Primary logo</h3><span class="group-note">Full logo · horizontal</span></div>
+      <article class="entry" data-asset="logo">
+        <a class="preview-open entry-open" href="#" target="_blank" rel="noopener" aria-label="Open logo preview">
+          <div class="preview-image"><img alt=""></div>
+        </a>
+        <div class="entry-controls">
+          <label class="field">Format<select class="sel-format"></select></label>
+          <label class="field">Color<select class="sel-color"></select></label>
+          <a class="download-btn" href="#" download>Download</a>
+          <p class="entry-file"></p>
+          <p class="entry-note" aria-live="polite"></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="asset-group">
+      <div class="group-heading"><h3>Icon mark</h3><span class="group-note">Standalone symbol</span></div>
+      <article class="entry" data-asset="icon">
+        <a class="preview-open entry-open" href="#" target="_blank" rel="noopener" aria-label="Open icon mark preview">
+          <div class="preview-image"><img class="icon-preview" alt=""></div>
+        </a>
+        <div class="entry-controls">
+          <label class="field">Format<select class="sel-format"></select></label>
+          <label class="field">Color<select class="sel-color"></select></label>
+          <a class="download-btn" href="#" download>Download</a>
+          <p class="entry-file"></p>
+          <p class="entry-note" aria-live="polite"></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="asset-group">
+      <div class="group-heading"><h3>Brand in practice</h3><span class="group-note">Examples of the identity in use</span></div>
+      <div class="preview-grid">
+        <article class="preview" data-type="png" data-color="na">
+          <a class="preview-open" href="https://wpjavame5c1nzn1b.public.blob.vercel-storage.com/NorthStarGridConference.png" target="_blank" rel="noopener">
+            <div class="preview-image"><img src="https://wpjavame5c1nzn1b.public.blob.vercel-storage.com/NorthStarGridConference.png" alt="Northstar Grid conference booth and branded table display"></div>
+          </a>
+          <div class="preview-caption"><div><strong>Conference booth</strong><div class="asset-meta">PNG · Brand application</div></div><a href="https://wpjavame5c1nzn1b.public.blob.vercel-storage.com/NorthStarGridConference.png" download>Download ↓</a></div>
+        </article>
+        <article class="preview website-card" data-type="website" data-color="na">
+          <button class="site-visit" type="button" id="visit-legacy-site">
+            <div class="site-thumb">
+              <div class="browser-bar"><i></i><i></i><i></i><span>northstargrid.com</span></div>
+              <div class="site-thumb-content"><strong>Engineering Insight.<br>Infrastructure Confidence.</strong><span>Infrastructure Monitoring &amp; Engineering Services</span><em>Visit website ↗</em></div>
+            </div>
+          </button>
+          <div class="preview-caption"><div><strong>Legacy company website</strong><div class="asset-meta">HTML · Interactive preview</div></div><button class="visit-link" type="button" id="visit-legacy-site-caption">Visit site ↗</button></div>
+        </article>
+        <article class="preview" data-type="png" data-color="na">
+          <a class="preview-open" href="https://wpjavame5c1nzn1b.public.blob.vercel-storage.com/NORTHSTAR_GRID-Whitepaper.png" target="_blank" rel="noopener">
+            <div class="preview-image tall"><img src="https://wpjavame5c1nzn1b.public.blob.vercel-storage.com/NORTHSTAR_GRID-Whitepaper.png" alt="Northstar Grid whitepaper cover"></div>
+          </a>
+          <div class="preview-caption"><div><strong>Whitepaper</strong><div class="asset-meta">PNG · Editorial application</div></div><a href="https://wpjavame5c1nzn1b.public.blob.vercel-storage.com/NORTHSTAR_GRID-Whitepaper.png" download>Download ↓</a></div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section class="panel" id="updated" role="tabpanel" aria-labelledby="tab-updated">
-    <h2>Updated brand materials</h2>
-    <p class="asset-intro">The new identity and supporting resources will be published here after the talk.</p>
-    <div class="release-note" id="release-note">
-      <span class="release-dot"></span>
-      <span id="release-copy">These files are not available yet.</span>
-      <button class="release-button" id="release-toggle" type="button">Preview release</button>
+    <h2>Updated brand assets</h2>
+    <p class="intro">The new identity and supporting resources will be added here after the talk.</p>
+    <div class="release" id="release-note"><span class="dot"></span><span id="release-copy">Updated materials will be available after the presentation.</span><button id="release-toggle" type="button">Preview layout</button></div>
+    <div id="updated-content" hidden>
+      <div class="asset-group"><h3>Identity</h3><div class="asset-list">
+        <div class="asset"><div><div class="asset-name">Primary logo</div><div class="asset-meta">SVG, PNG</div></div><span class="group-note">Available after launch</span></div>
+        <div class="asset"><div><div class="asset-name">Icon and supporting marks</div><div class="asset-meta">SVG, PNG</div></div><span class="group-note">Available after launch</span></div>
+      </div></div>
+      <div class="asset-group"><h3>Guidelines and applications</h3><div class="asset-list">
+        <div class="asset"><div><div class="asset-name">Brand guidelines</div><div class="asset-meta">PDF</div></div><span class="group-note">Available after launch</span></div>
+        <div class="asset"><div><div class="asset-name">Brand applications</div><div class="asset-meta">Selected examples</div></div><span class="group-note">Available after launch</span></div>
+      </div></div>
     </div>
-    <div class="asset-list" id="updated-list" hidden></div>
   </section>
 </main>
 
-<footer>
-  <div class="page">Northstar Grid · Fictional company created for the talk and workshop.</div>
-</footer>
-
+<div class="site-modal" id="site-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Legacy Northstar Grid website preview">
+  <div class="site-modal-panel">
+    <div class="site-modal-toolbar">
+      <div><strong>Northstar Grid</strong><span>Legacy website preview</span></div>
+      <button type="button" id="close-site-modal" aria-label="Close website preview">Close ×</button>
+    </div>
+    <iframe id="legacy-site-frame" title="Interactive legacy Northstar Grid website" loading="lazy"></iframe>
+  </div>
+</div>
+</main>
 <script>
-/*
-  Add real files by setting each item's file to its relative path.
-  Example: file: "assets/legacy/northstar-logo.svg"
-*/
-const assetData = {
-  legacy: [
-    { title: "Logo", detail: "Original logo and wordmark", type: "SVG, PNG", file: "" },
-    { title: "Website", detail: "Legacy website design and page captures", type: "HTML, PDF", file: "" },
-    { title: "Company brochure", detail: "Original company overview", type: "PDF", file: "" },
-    { title: "Sales presentation", detail: "Legacy presentation materials", type: "PPTX, PDF", file: "" },
-    { title: "Product interface", detail: "Original monitoring dashboard", type: "PNG, PDF", file: "" }
-  ],
-  updated: [
-    { title: "Logo", detail: "Updated logo and wordmark", type: "SVG, PNG", file: "" },
-    { title: "Brand guidelines", detail: "Identity, typography, color, and usage", type: "PDF", file: "" },
-    { title: "Website", detail: "Updated website design", type: "HTML, PDF", file: "" },
-    { title: "Product interface", detail: "Updated platform experience", type: "PNG, PDF", file: "" },
-    { title: "Applications", detail: "Selected brand applications and templates", type: "PDF, ZIP", file: "" }
-  ]
-};
 
-function renderAssets(key) {
-  const host = document.getElementById(key + "-list");
-  host.replaceChildren();
-  assetData[key].forEach(item => {
-    const row = document.createElement("div");
-    row.className = "asset";
-    const info = document.createElement("div");
-    const title = document.createElement("div");
-    title.className = "asset-title";
-    title.textContent = item.title;
-    const detail = document.createElement("div");
-    detail.className = "asset-detail";
-    detail.textContent = item.detail;
-    info.append(title, detail);
-    const link = document.createElement("a");
-    link.className = "asset-link";
-    if (item.file) {
-      link.href = item.file;
-      link.download = "";
-      link.textContent = "Download ↓";
-    } else {
-      link.href = "#";
-      link.setAttribute("aria-disabled", "true");
-      link.textContent = "Coming soon";
-    }
-    row.append(info, link);
-    host.append(row);
-  });
+const legacySiteHTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Northstar Grid | Infrastructure Monitoring & Engineering</title>\n  <style>\n    * { box-sizing: border-box; }\n    html { scroll-behavior: smooth; }\n    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #333; background: #fff; }\n    a { color: inherit; text-decoration: none; }\n    .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }\n    .utility { background: #087fae; color: #fff; font-size: 13px; }\n    .utility .wrap { min-height: 40px; display: flex; justify-content: flex-end; align-items: center; gap: 25px; flex-wrap: wrap; padding: 8px 0; }\n    .main-header { border-bottom: 1px solid #ddd; background: #fff; }\n    .header-row { min-height: 112px; display: flex; justify-content: space-between; align-items: center; gap: 28px; }\n    .logo { display: block; width: 250px; height: auto; }\n    nav { display: flex; align-items: center; gap: 34px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }\n    nav a { color: #444; padding: 15px 0; }\n    nav a:hover, .text-link:hover { color: #087fae; }\n    .search { width: 38px; height: 38px; background: #aaa; color: #fff; display: grid; place-items: center; font-size: 21px; }\n    .hero { min-height: 440px; color: #fff; display: flex; align-items: center; background:\n      linear-gradient(90deg, rgba(0,0,0,.68), rgba(0,0,0,.34)),\n      url(\"https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=2000&q=85\") center 48% / cover no-repeat; }\n    .hero-copy { max-width: 620px; padding: 48px 0; }\n    h1 { font-size: 38px; line-height: 1.16; margin: 0 0 18px; letter-spacing: -.6px; }\n    h1 span { color: #e8752c; }\n    .hero p { max-width: 590px; font-size: 18px; line-height: 1.65; margin: 0 0 26px; }\n    .button { display: inline-block; padding: 14px 23px; border: 1px solid #fff; color: #fff; font-size: 14px; letter-spacing: .5px; text-transform: uppercase; margin-right: 14px; }\n    .button.primary { background: #087fae; border-color: #087fae; }\n    .section { padding: 54px 0; }\n    .intro { max-width: 830px; margin: 0 auto 36px; text-align: center; }\n    h2 { color: #173d60; font-size: 27px; line-height: 1.25; margin: 0 0 14px; font-weight: 600; }\n    .intro p { color: #666; font-size: 16px; line-height: 1.7; margin: 0; }\n    .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }\n    .service img { display: block; width: 100%; height: 158px; object-fit: cover; margin-bottom: 17px; }\n    h3 { color: #17446a; font-size: 19px; margin: 0 0 10px; font-weight: 600; }\n    .service p, .project-copy p { color: #666; font-size: 14px; line-height: 1.7; margin: 0 0 13px; }\n    .text-link { color: #087fae; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }\n    .band { background: #f1f3f4; border-top: 1px solid #e2e5e7; border-bottom: 1px solid #e2e5e7; padding: 35px 0; }\n    .band-row { display: flex; justify-content: space-between; align-items: center; gap: 25px; }\n    .band h2 { font-size: 23px; margin-bottom: 8px; }\n    .band p { margin: 0; color: #666; font-size: 15px; line-height: 1.5; }\n    .band .button { background: #087fae; border-color: #087fae; white-space: nowrap; margin: 0; }\n    .project-row { display: grid; grid-template-columns: 1.1fr 1fr; gap: 35px; align-items: center; }\n    .project-row img { width: 100%; height: 255px; object-fit: cover; }\n    footer { background: #263b4d; color: #dce3e8; padding: 36px 0 18px; font-size: 13px; }\n    .footer-columns { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 35px; }\n    footer h3 { color: #fff; font-size: 15px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .5px; }\n    footer p { line-height: 1.7; margin: 0 0 8px; color: #d0d8de; }\n    footer a:hover { text-decoration: underline; }\n    .copyright { border-top: 1px solid #506171; margin-top: 25px; padding-top: 15px; color: #aebbc5; font-size: 12px; }\n    @media (max-width: 760px) {\n      .utility .wrap { justify-content: center; gap: 8px 18px; }\n      .header-row { align-items: flex-start; flex-direction: column; padding: 18px 0; }\n      .logo { width: 220px; }\n      nav { gap: 15px; flex-wrap: wrap; font-size: 11px; }\n      .search { display: none; }\n      .hero { min-height: 430px; }\n      h1 { font-size: 32px; }\n      .hero p { font-size: 16px; }\n      .columns, .footer-columns { grid-template-columns: 1fr; gap: 28px; }\n      .band-row, .project-row { display: block; }\n      .band .button { margin-top: 20px; }\n      .project-row img { margin-bottom: 20px; }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"utility\">\n    <div class=\"wrap\">\n      <span>\u260e &nbsp; Main Office: Sacramento, CA &nbsp; (916) 555-0148</span>\n      <span>\u260e &nbsp; Midwest Office: Chicago, IL &nbsp; (312) 555-0172</span>\n      <span>\u2709 &nbsp; info@northstargrid.com</span>\n    </div>\n  </div>\n\n  <header class=\"main-header\">\n    <div class=\"wrap header-row\">\n      <a href=\"#home\" aria-label=\"Northstar Grid home\" class=\"logo\"><svg id=\"Layer_1\" data-name=\"Layer 1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1040.94 256.34\">\n  <defs>\n    <style>\n      .cls-1 {\n        fill: #03326d;\n      }\n\n      .cls-2 {\n        fill: #848d95;\n      }\n    </style>\n  </defs>\n  <path class=\"cls-1\" d=\"M322.4,186.05h-31.82l-17.99-30.84c-2.2-3.82-3.3-5.92-7.83-15.18l-2.57-5.06h-.73c.49,8.78.73,15.47.73,20.24v30.84h-18.48v-63.69h31.58l17.01,29.5c3.79,6.59,4.04,7.07,8.57,15.94l2.81,5.25h.73l-.24-4.96c-.49-7.16-.49-8.02-.49-14.8v-30.94h18.73v63.69Z\"/>\n  <path class=\"cls-1\" d=\"M401.95,124.09c7.59,2.58,12,7.07,13.59,14.23.73,2.86.98,7.07.98,15.85,0,14.42-.86,18.71-4.41,23.39-3.18,4.01-8.69,6.78-16.03,8.02-3.55.57-10.16.95-17.63.95-12.85,0-19.1-.86-24.23-3.15-6.49-2.86-9.79-6.97-11.26-13.56-.61-2.86-.86-6.11-.86-12.98,0-16.61.98-22.06,5.02-26.54,3.18-3.63,8.93-6.4,15.54-7.45,3.3-.57,10.16-.95,17.63-.95,11.51,0,16.89.57,21.67,2.2ZM365.11,136.69c-3.3,2.29-3.79,4.58-3.79,19.48,0,10.22.61,12.98,3.18,15.37,2.08,1.91,5.51,2.39,16.03,2.39s13.22-1.05,15.18-5.06c1.35-2.86,1.59-5.16,1.59-14.89,0-12.7-.37-14.42-3.3-17.09-2.08-1.91-5.26-2.39-15.05-2.39-8.57,0-11.38.48-13.83,2.2Z\"/>\n  <path class=\"cls-1\" d=\"M436.71,122.37h40.64c8.44,0,13.95.67,17.75,2.2,7.22,2.77,10.04,7.64,10.04,17.09,0,13.27-2.57,16.52-15.05,18.71v.48c9.67.48,14.44,4.68,14.32,12.51v12.7h-19.1v-9.93c.25-6.4-3.18-9.26-10.65-9.07h-19.1v19h-18.85v-63.69ZM475.14,154.54c8.81,0,10.77-1.91,10.77-10.41,0-7.64-1.71-9.17-10.77-9.17h-19.58v19.57h19.58Z\"/>\n  <path class=\"cls-1\" d=\"M561.67,186.05h-18.85v-50.99h-22.03v-12.7h64.02v12.7h-23.13v50.99Z\"/>\n  <path class=\"cls-1\" d=\"M672.56,186.05h-18.85v-26.07h-33.05v26.07h-18.85v-63.69h18.85v25.02h33.05v-25.02h18.85v63.69Z\"/>\n  <path class=\"cls-1\" d=\"M740.36,141.65c0-7.26-1.84-8.4-13.34-8.4-12.73,0-15.42,1.34-15.42,7.45,0,3.91,1.47,5.73,5.14,6.49q1.71.29,14.93.95c13.1.57,17.63,1.34,21.79,3.44,5.26,2.67,7.1,6.4,7.1,14.8s-1.47,12.51-5.39,15.37c-5.14,3.72-11.63,4.77-28.03,4.77-19.95,0-27.05-1.53-31.09-6.59-2.57-3.06-3.43-6.4-3.43-14.32h17.99v1.15c0,3.44.73,5.35,2.57,6.68,1.96,1.24,3.67,1.43,14.81,1.43,7.47,0,9.3-.29,11.38-1.53,1.71-1.05,2.57-3.05,2.57-6.4,0-2.77-.61-4.49-2.2-5.35q-1.96-1.24-16.77-2.01c-13.34-.67-17.14-1.15-21.3-2.77-6.37-2.48-8.94-7.16-8.94-16.23,0-7.64,2.08-12.32,6.61-14.9,5.26-2.86,11.87-3.82,27.05-3.82,16.65,0,23.38,1.24,27.54,5.06,3.06,2.86,4.53,6.68,4.53,12.13,0,.38,0,1.53-.12,2.58h-17.99Z\"/>\n  <path class=\"cls-1\" d=\"M815.63,186.05h-18.85v-50.99h-22.03v-12.7h64.02v12.7h-23.13v50.99Z\"/>\n  <path class=\"cls-1\" d=\"M865.93,174.5l-4.53,11.55h-19.58l25.83-63.69h28.28l26.19,63.69h-19.34l-4.65-11.55h-32.19ZM882.09,133.44l-12,30.27h24.11l-12.12-30.27Z\"/>\n  <path class=\"cls-1\" d=\"M937.65,122.37h40.64c8.44,0,13.95.67,17.75,2.2,7.22,2.77,10.04,7.64,10.04,17.09,0,13.27-2.57,16.52-15.05,18.71v.48c9.67.48,14.44,4.68,14.32,12.51v12.7h-19.09v-9.93c.24-6.4-3.18-9.26-10.65-9.07h-19.09v19h-18.85v-63.69ZM976.09,154.54c8.81,0,10.77-1.91,10.77-10.41,0-7.64-1.71-9.17-10.77-9.17h-19.58v19.57h19.58Z\"/>\n  <path class=\"cls-2\" d=\"M300.92,228.95c.09,3.03.19,6.28.19,9.75,0,7.6-1.04,10.71-4.45,13.59-3.88,3.18-9.09,4.06-23.95,4.06-9.37,0-13.25-.37-16.94-1.55-8.23-2.73-11.36-7.83-11.36-18.83,0-12.11.38-16.17,1.8-19.57,1.8-4.58,6.15-7.68,12.49-9.08,3.12-.66,7.67-.96,16.47-.96,11.26,0,14.95.44,19.21,2.36,4.45,1.99,6.25,5.68,6.53,13.07h-14.76c-.57-5.09-2.18-5.91-12.4-5.91-8.23,0-11.45.81-13.06,3.4-1.23,1.92-1.32,2.29-1.42,11.3.19,10.85.19,10.93,1.32,12.92,1.33,2.44,4.73,3.32,12.4,3.32,11.26,0,13.63-1.4,13.63-8.2,0-.15-.1-.89-.19-1.62h-13.72v-8.05h28.21Z\"/>\n  <path class=\"cls-2\" d=\"M323.93,206.73h31.42c6.53,0,10.79.52,13.72,1.7,5.58,2.14,7.76,5.91,7.76,13.22,0,10.26-1.99,12.77-11.64,14.47v.37c7.48.37,11.17,3.62,11.07,9.67v9.82h-14.76v-7.68c.19-4.95-2.46-7.16-8.23-7.01h-14.76v14.69h-14.58v-49.25ZM353.66,231.61c6.81,0,8.33-1.48,8.33-8.05,0-5.91-1.32-7.09-8.33-7.09h-15.14v15.13h15.14Z\"/>\n  <path class=\"cls-2\" d=\"M414.23,255.98h-14.58v-49.25h14.58v49.25Z\"/>\n  <path class=\"cls-2\" d=\"M440.04,206.73h32.09c17.04,0,24.13,5.69,24.13,19.42s-.47,18.24-2.46,21.63c-3.5,5.76-9.94,8.2-21.96,8.2h-31.8v-49.25ZM469.95,246.23c5.02,0,7.57-.81,9.28-2.88s2.18-4.8,2.18-12.4c0-7.09-.47-9.89-2.08-11.74-1.51-1.85-4.07-2.58-8.99-2.58h-15.71v29.61h15.33Z\"/>\n  <polygon class=\"cls-1\" points=\"93.7 112.47 0 118.43 89.31 135.41 90.02 208.44 118.39 137.16 212.09 131.21 122.78 114.23 122.07 41.19 93.7 112.47\"/>\n  <g>\n    <path class=\"cls-1\" d=\"M1019.76,122.04h-3.89v-1.41h9.48v1.41h-3.92v11.4h-1.67v-11.4Z\"/>\n    <path class=\"cls-1\" d=\"M1039,127.82c-.09-1.79-.21-3.93-.19-5.53h-.06c-.44,1.5-.97,3.1-1.61,4.87l-2.26,6.21h-1.25l-2.07-6.1c-.61-1.81-1.12-3.46-1.48-4.98h-.04c-.04,1.6-.13,3.74-.25,5.66l-.34,5.49h-1.58l.89-12.81h2.11l2.19,6.2c.53,1.58.97,2.98,1.29,4.31h.06c.32-1.29.78-2.7,1.35-4.31l2.28-6.2h2.11l.8,12.81h-1.62l-.32-5.63Z\"/>\n  </g>\n  <polygon class=\"cls-2\" points=\"89.31 135.41 89.32 136.39 89.32 136.39 89.31 135.41 82.47 134.11 82.47 134.11 89.31 135.41\"/>\n  <path class=\"cls-2\" d=\"M240.87,179.84c-95.58,53.64-185.13,73.64-201.91,44.52-10.28-17.83,9.05-50.02,47.21-85.12v-1.21s-6.73-1.28-6.73-1.28c-43.56,38.55-66.2,74.17-55.13,93.37,17.63,30.58,114.16,8.05,216.58-50.25,0,0-.01-.02-.02-.03Z\"/>\n  <path class=\"cls-2\" d=\"M399.86,13.65c-17.83-30.93-116.35-7.54-220.05,52.24-19.29,11.12-37.4,22.72-53.99,34.43l.03,3.45.03,3c17.93-13.2,37.99-26.33,59.62-38.8C283.62,11.41,377.09-10.27,394.28,19.55c11.73,20.35-15.12,59.44-64.56,100.19,53.23-43.3,82.42-84.8,70.14-106.09Z\"/>\n</svg></a>\n      <nav aria-label=\"Main navigation\">\n        <a href=\"#services\">Services</a>\n        <a href=\"#team\">Team</a>\n        <a href=\"#projects\">Project Experience</a>\n        <a href=\"#about\">About Us</a>\n      </nav>\n      <a class=\"search\" href=\"#contact\" aria-label=\"Search\">\u2315</a>\n    </div>\n  </header>\n\n  <main id=\"home\">\n    <section class=\"hero\">\n      <div class=\"wrap\">\n        <div class=\"hero-copy\">\n          <h1>Engineering Insight.<br><span>Infrastructure Confidence.</span></h1>\n          <p>Northstar Grid provides monitoring, engineering and technical services for the infrastructure systems communities and businesses depend on every day.</p>\n          <a class=\"button\" href=\"#about\">About Us</a>\n          <a class=\"button primary\" href=\"#projects\">Our Projects</a>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"section\" id=\"services\">\n      <div class=\"wrap\">\n        <div class=\"intro\">\n          <h2>Practical Experience. Proven Solutions.</h2>\n          <p>Our team combines decades of field experience with dependable monitoring technology to help clients better understand the condition and performance of their critical infrastructure.</p>\n        </div>\n        <div class=\"columns\">\n          <article class=\"service\">\n            <img src=\"https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=750&q=80\" alt=\"Industrial electrical equipment\">\n            <h3>Infrastructure Monitoring</h3>\n            <p>Reliable monitoring systems designed to provide useful information about the condition and operation of critical assets.</p>\n            <a class=\"text-link\" href=\"#contact\">Learn More \u203a</a>\n          </article>\n          <article class=\"service\">\n            <img src=\"https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=750&q=80\" alt=\"Engineer working with industrial equipment\">\n            <h3>Engineering Services</h3>\n            <p>Experienced engineering support for system design, installation, commissioning, troubleshooting and ongoing operations.</p>\n            <a class=\"text-link\" href=\"#contact\">Learn More \u203a</a>\n          </article>\n          <article class=\"service\">\n            <img src=\"https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=750&q=80\" alt=\"Technical engineer at work\">\n            <h3>Technical Support</h3>\n            <p>Responsive technical assistance from people who understand the equipment, the environment and the demands of the field.</p>\n            <a class=\"text-link\" href=\"#contact\">Learn More \u203a</a>\n          </article>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"band\" id=\"team\">\n      <div class=\"wrap band-row\">\n        <div>\n          <h2>Experience You Can Depend On</h2>\n          <p>From initial planning through installation and long-term operation, our people stay involved.</p>\n        </div>\n        <a href=\"#about\" class=\"button\">Meet Our Team</a>\n      </div>\n    </section>\n\n    <section class=\"section\" id=\"projects\">\n      <div class=\"wrap project-row\">\n        <img src=\"https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=85\" alt=\"Electrical power infrastructure\">\n        <div class=\"project-copy\">\n          <h2>Project Experience</h2>\n          <p>Northstar Grid has supported infrastructure owners, operators and engineering partners across a range of demanding environments. Our work is built on practical knowledge, careful planning and a commitment to getting the job done right.</p>\n          <p>Explore examples of our work in utility, industrial and municipal applications.</p>\n          <a class=\"text-link\" href=\"#contact\">View Project Experience \u203a</a>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"band\" id=\"about\">\n      <div class=\"wrap band-row\">\n        <div>\n          <h2>Have a Project We Can Help With?</h2>\n          <p>Contact our team to discuss your infrastructure monitoring or engineering requirements.</p>\n        </div>\n        <a href=\"#contact\" class=\"button\">Contact Northstar</a>\n      </div>\n    </section>\n  </main>\n\n  <footer id=\"contact\">\n    <div class=\"wrap\">\n      <div class=\"footer-columns\">\n        <div>\n          <h3>Northstar Grid</h3>\n          <p>Infrastructure Monitoring &amp; Engineering Services</p>\n          <p>Practical knowledge. Dependable solutions.</p>\n        </div>\n        <div>\n          <h3>Contact Information</h3>\n          <p>Main Office: Sacramento, CA</p>\n          <p>Phone: (916) 555-0148</p>\n          <p>Email: info@northstargrid.com</p>\n        </div>\n        <div>\n          <h3>Quick Links</h3>\n          <p><a href=\"#services\">Services</a></p>\n          <p><a href=\"#projects\">Project Experience</a></p>\n          <p><a href=\"#about\">About Us</a></p>\n        </div>\n      </div>\n      <div class=\"copyright\">\u00a9 2016 Northstar Grid, Inc. All Rights Reserved. &nbsp; | &nbsp; Privacy Policy</div>\n    </div>\n  </footer>\n</body>\n</html>\n";
+const modal = document.getElementById("site-modal");
+const frame = document.getElementById("legacy-site-frame");
+function openLegacySite(){
+  if(!frame.srcdoc) frame.srcdoc = legacySiteHTML;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
 }
-document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(button => {
-      button.setAttribute("aria-selected", String(button === tab));
-    });
-    document.querySelectorAll(".panel").forEach(panel => {
-      panel.classList.toggle("active", panel.id === tab.getAttribute("aria-controls"));
-    });
+function closeLegacySite(){
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+document.getElementById("visit-legacy-site").addEventListener("click",openLegacySite);
+document.getElementById("visit-legacy-site-caption").addEventListener("click",openLegacySite);
+document.getElementById("close-site-modal").addEventListener("click",closeLegacySite);
+modal.addEventListener("click",e=>{if(e.target===modal)closeLegacySite();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeLegacySite();});
+
+const BASE="https://wpjavame5c1nzn1b.public.blob.vercel-storage.com/";
+const FORMATS={svg:"SVG",png:"PNG"};
+const COLORS={full:"Full color",black:"Black",white:"White"};
+const brandAssets={
+  logo:{name:"Northstar Grid logo",variants:[
+    {format:"svg",color:"full",file:"NorthStarGrid_LogoSVG.svg",note:"Vector"},
+    {format:"png",color:"full",file:"NorthStarGrid_LogoPNG.png",note:"Raster"},
+    {format:"png",color:"black",file:"NorthStarGrid_Logo_AllBlackPNG.png",note:"Transparent"},
+    {format:"png",color:"white",file:"NorthStarGrid_Logo_AllWhitePNG.png",note:"Transparent"}
+  ]},
+  icon:{name:"Northstar Grid icon mark",variants:[
+    {format:"svg",color:"full",file:"NorthStarGrid_IconMarkSVG.svg",note:"Vector"},
+    {format:"png",color:"full",file:"NorthStarGrid_IconMarkPNG.png",note:"Raster"}
+  ]}
+};
+document.querySelectorAll(".entry").forEach(entry=>{
+  const data=brandAssets[entry.dataset.asset], vs=data.variants;
+  const uniq=k=>[...new Set(vs.map(v=>v[k]))];
+  const formats=uniq("format"), colors=uniq("color");
+  const selF=entry.querySelector(".sel-format"), selC=entry.querySelector(".sel-color");
+  const img=entry.querySelector("img"), open=entry.querySelector(".entry-open");
+  const dl=entry.querySelector(".download-btn"), file=entry.querySelector(".entry-file");
+  const noteEl=entry.querySelector(".entry-note"), box=entry.querySelector(".preview-image");
+  const find=(f,c)=>vs.find(v=>v.format===f&&v.color===c);
+  const label=(map,key,forms)=>{
+    const only=vs.filter(v=>v[forms.k]===key).map(v=>v[forms.o]);
+    const avail=[...new Set(only)];
+    const total=forms.k==="color"?formats:colors;
+    return map[key]+(avail.length<total.length?" ("+avail.map(x=>(FORMATS[x]||COLORS[x])).join(", ")+" only)":"");
+  };
+  selF.innerHTML=formats.map(f=>`<option value="${f}">${FORMATS[f]}</option>`).join("");
+  selC.innerHTML=colors.map(c=>`<option value="${c}">${label(COLORS,c,{k:"color",o:"format"})}</option>`).join("");
+  selF.closest(".field").hidden=formats.length<2;
+  selC.closest(".field").hidden=colors.length<2;
+  let state={format:vs[0].format,color:vs[0].color};
+  function render(msg){
+    const v=find(state.format,state.color);
+    const url=BASE+v.file;
+    selF.value=state.format; selC.value=state.color;
+    img.src=url;
+    img.alt=data.name+" — "+COLORS[v.color].toLowerCase()+", "+FORMATS[v.format];
+    box.classList.toggle("dark",v.color==="white");
+    open.href=url; dl.href=url;
+    dl.textContent="Download "+FORMATS[v.format]+" ↓";
+    file.textContent=FORMATS[v.format]+" · "+v.note+(colors.length>1?" · "+COLORS[v.color]:"");
+    noteEl.textContent=msg||"";
+  }
+  selF.addEventListener("change",()=>{
+    state.format=selF.value; let msg="";
+    if(!find(state.format,state.color)){
+      const was=COLORS[state.color];
+      state.color=vs.find(v=>v.format===state.format).color;
+      msg=FORMATS[state.format]+" is only available in "+COLORS[state.color].toLowerCase()+" — switched from "+was.toLowerCase()+".";
+    }
+    render(msg);
   });
+  selC.addEventListener("change",()=>{
+    state.color=selC.value; let msg="";
+    if(!find(state.format,state.color)){
+      const was=FORMATS[state.format];
+      state.format=vs.find(v=>v.color===state.color).format;
+      msg=COLORS[state.color]+" is only available as "+FORMATS[state.format]+" — switched from "+was+".";
+    }
+    render(msg);
+  });
+  render();
 });
-let preview = false;
-document.getElementById("release-toggle").addEventListener("click", () => {
-  preview = !preview;
-  document.getElementById("updated-list").hidden = !preview;
-  document.getElementById("release-copy").textContent = preview
-    ? "Preview mode — updated files are shown below."
-    : "These files are not available yet.";
-  document.getElementById("release-toggle").textContent = preview ? "Hide preview" : "Preview release";
+
+document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",String(t===tab)));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===tab.getAttribute("aria-controls")));
+}));
+let preview=false;
+document.getElementById("release-toggle").addEventListener("click",()=>{
+  preview=!preview;
+  document.getElementById("updated-content").hidden=!preview;
+  document.getElementById("release-copy").textContent=preview?"Previewing the structure for the new brand materials.":"Updated materials will be available after the talk.";
+  document.getElementById("release-toggle").textContent=preview?"Hide preview":"Preview layout";
 });
-renderAssets("legacy");
-renderAssets("updated");
 </script>
 </body>
 </html>
